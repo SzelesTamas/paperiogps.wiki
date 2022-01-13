@@ -85,7 +85,40 @@
 #### Fuggvenyek
 * constructor(name, upperLeftCorner, lowerRightCorner, latitudeGridUnitCount)
   > bal felso es jobb also koordinatak alapjan kiszamolja mekkora matrixot tudunk csinalni es meg is csinalja
+  * name(string) - arena neve
+  * upperLeftCorner(MapPoint) - bal felso sarok koordinataja
+  * lowerRightCorner(MapPoint) - jobb also sarok koordinataja
+  * latitudeGridUnitCount(int) - szelessegi tengelyen a mezok szama
 * convertToArenaGrid(pointOnMap) - return Promise<Point>
   > egy adott koordinatanak megmondja az arena matrixan beluli koordinatajat, vagy azt hogy kivul van(-1, -1)
   * pointOnMap(MapPoint) - atvaltando koordinata
 * sendDataToPlayers() - return void
+  > elkuldi az osszes mezo adatat az osszes aktiv jatekosnak
+* addPlayer(name, id, ws, color, x=-1, y=-1) - return void
+  > uj jatekost ad hozza a megadott adatokkal
+  * name(string) - jatekos neve
+  * id(string) - jatekos id-ja
+  * ws(WebSocketConnection) - websocketconnection a jatekoshoz
+  * color - jatekos szine
+* removePlayer(id) - return void
+  > eltavolitja az adott id-val rendelkezo jatekos, meghivja a jatekos removeSelf fuggvenyet
+* updatePosition(playerID, newLocation) - return void
+  > meghivja a megadott jatekos updatePosition fuggvenyet
+  * playerID(string) - jatekos id-ja
+  * newLocation(MapPoint) - uj koordinatak
+* isOnGrid(gridCoords) - return Promise<bool>
+  > megallapitja, hogy egy adott koordinata a matrixon belul van-e
+  * gridCoords(Point) - ellenorizendo hely
+* setAsTail(gridCoords, player) - return void
+  > beallit egy adott helyet a jatekoshoz tartozo csikhoz, ha kell elvag aktiv csikot
+  * gridCoords(Point) - hozzaadando hely
+  * player(Player) - jatekos
+* setAsOwner(gridCoords, player) - return void
+  > beallit egy adott helyet a jatekoshoz tartozo terulethez, ha kell elvag aktiv csikot
+  * gridCoords(Point) - hozzaadando hely
+  * player(Player) - jatekos
+* setAsEmpty(gridCoords) - return void
+  > uresre allit egy helyet (owner:"none", isTail:false)
+  * gridCoords(Point) - kiuritendo hely
+* ownerOf(gridCoords) - return Promise<string/int>
+  > adott hely tulajdonosat, vagy hogy kivul van a matrixon(-1)
