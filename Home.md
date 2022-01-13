@@ -1,6 +1,6 @@
 # paperiogps
-## nodejsServerApi
-  nodejs szerver
+## [nodejsServerApi](https://github.com/SzelesTamas/paperiogps/wiki/nodejsServerApi) 
+ nodejs szerver
 ## paperiogps
   Flutter applikacio kliens
 ## server_view_client
