@@ -39,3 +39,53 @@
 #### Fuggvenyek
 * constructor(owner, isTail)
   * csak belerakja a megfelelo valtozokba
+
+### Player
+> egy adott jatekos
+#### Mezok
+* name(string) - neve
+* id(string) - az adatbazisban a usernamehez tartozo id
+* ws(WebSocketConnection) - a websocket kapcsolat az ehhez a userhez tartozo klienshez
+* gridPosition(Point) - aktualis helye az arena matrixaban x es y bol
+* arena(Arena) - az arena, amelyikben van
+* activTail(Array<Point>) - Point objektumok tömbje, ebben van eltarolva a jatekos altal huzott csik
+* color(string?) - milyen szinnel huzza a csikot
+#### Fuggvenyek
+* constructor(name, id, ws, arena, color, x=-1, y=-1)
+  * name(string) - neve
+  * id(string) - az adatbazisban a usernamehez tartozo id
+  * ws(WebSocketConnection) - a websocket kapcsolat az ehhez a userhez tartozo klienshez
+  * gridPosition(Point) - aktualis helye az arena matrixaban x es y bol
+  * arena(Arena) - az arena, amelyikben van
+  * activTail(Array<Point>) - Point objektumok tömbje, ebben van eltarolva a jatekos altal huzott csik
+  * color(string?) - milyen szinnel huzza a csikot
+* isOutOfArenaGrid(gridCoords) - return Promise<bool>
+  > megmondja, hogy egy adott pont kivul esik-e az arena matrixan
+  * gridCoords(Point) - vizsgalando hely
+* addToTail(gridCoords) - return void
+  > hozzaadja a jatekos csikjahoz a helyet
+  * gridCoords(Point) - hozzaadando hely
+* updatePosition(newLocation) - return void
+  > valos koordinatak alapjan frissiti a jatekos helyzetet az arena matrixaban
+  * newLocation(MapPoint) - uj koordinatai a jatekosnak
+* removeSelf()
+  > torli a jatekos osszes helyet, amit birtokolt
+
+### Arena
+> egy adott terulethez tartozo arena
+#### Mezok
+* players(Map<Player>) - playerid kulcs es player value alapjan map, ebben el van tarolva az osszes aktiv jatekos
+* name(string) - az arena neve
+* fields(Field[][]) - adott teruletek adatai (mashol az arena matrixakent van irva)
+* upperLeftCorner(MapPoint) - az arena bal felso sarkanak a koordinataja
+* lowerRightCorner(MapPoint) - az arena jobb also sarkanak a koordinataja
+* sizeOnMap(MapPoint) - az arena merete koordinatakban
+* gridSize(Object) - x es y merete az arena matrixanak
+* gridUnitSize(float) - egy egyseg mennyit er koordinataban
+#### Fuggvenyek
+* constructor(name, upperLeftCorner, lowerRightCorner, latitudeGridUnitCount)
+  > bal felso es jobb also koordinatak alapjan kiszamolja mekkora matrixot tudunk csinalni es meg is csinalja
+* convertToArenaGrid(pointOnMap) - return Promise<Point>
+  > egy adott koordinatanak megmondja az arena matrixan beluli koordinatajat, vagy azt hogy kivul van(-1, -1)
+  * pointOnMap(MapPoint) - atvaltando koordinata
+* sendDataToPlayers() - return void
